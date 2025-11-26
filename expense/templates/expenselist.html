@@ -1,0 +1,49 @@
+{% extends "master.html" %}
+
+{% block body %}
+
+<div class="main">
+<h1>Expense List</h1>
+<hr>
+
+<h2><a href="/">Home</a></h2>
+
+<form method="post" action="{% url 'expense:search' %}">
+    {% csrf_token %}
+    <input type="textarea" name="search" placeholder="Search by Expense Type" size="80">
+    <input type="submit" value="Search">
+</form>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Expense</th>
+        <th>Expense Type</th>
+        <th>Expense Month</th>
+        <th>Description</th>
+        <th>User Id</th>
+        <th colspan="2">Action</th>
+    </tr>
+
+    {% for i in expenses %}
+    <tr>
+        <td>{{ i.expense }}</td>
+        <td>{{ i.expense_type }}</td>
+        <td>{{ i.expense_month }}</td>
+        <td>{{ i.description }}</td>
+        <td>{{ i.user }}</td>
+        <td><a href="{% url 'expense:editexpense' i.id %}">Edit</a></td>
+        <td><a href="{% url 'expense:deleteexpense' i.id %}">Delete</a></td>
+    </tr>
+    {% endfor %}
+</table>
+</div>
+
+<div class='rside'>
+    <h2>Sort by Expense-T</h2>
+    <h3><a href="{% url 'expense:expenselist' %}">All</a></h3>
+    {% for i in exts %}
+    <h3><a href="{% url 'expense:sort' i %}">{{i}}</a></h3>
+    {% endfor %}
+</div>
+
+{% endblock %}

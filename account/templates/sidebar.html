@@ -1,0 +1,17 @@
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'account/css/style.css' %}">
+
+<div class="sidebar">
+    {% if user.is_authenticated %}
+    <h2><a href="/">Home</a></h2>
+    <h2><a href="{% url 'income:addincome' %}">AddIncome</a></h2>
+    <h2><a href="{% url 'expense:addexpense' %}">AddExpense</a></h2>
+    <h2><a href="{% url 'income:incomelist' %}">IncomeList</a></h2>
+    <h2><a href="{% url 'expense:expenselist' %}">ExpenseList</a></h2>
+    <h2><a href="{% url 'account:logout' %}">Logout</a></h2>
+    {% else %}
+    <h2><a href="{% url 'account:register' %}">Register</a></h2>
+    <h2><a href="{% url 'account:login' %}">Login</a></h2>
+    {% endif %}
+</div>

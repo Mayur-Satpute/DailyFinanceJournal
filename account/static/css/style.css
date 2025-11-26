@@ -1,0 +1,26 @@
+.sidebar{ 
+    position: absolute; 
+    top: 0px; 
+    left: 0px; 
+    width: 200px; 
+    height: 100vh; 
+    background-color: cadetblue; 
+    color: white; 
+    padding: 20px;
+} 
+    
+.main{ 
+    position: absolute; 
+    top: 0px; 
+    left: 300px }
+
+.rside{  
+    position: absolute; 
+    top: 0px; 
+    right: 0px; 
+    width: 200px; 
+    height: 100vh; 
+    background-color: cadetblue; 
+    color: white; 
+    padding: 20px;
+}

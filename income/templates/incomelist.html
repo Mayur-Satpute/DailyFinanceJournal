@@ -1,0 +1,38 @@
+{% extends "master.html" %}
+
+{% block body %}
+<div class="main">
+<h1>Income List</h1>
+<hr>
+
+<form method="post" action="{% url 'income:search' %}">
+    {% csrf_token %}
+    <input type="text" name="search" placeholder="Search by Income Type" size="80">
+    <input type="submit" value="Search">
+</form>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Income</th>
+        <th>Income Type</th>
+        <th>Income Month</th>
+        <th>Description</th>
+        <th>User Name</th>
+        <th colspan="2">Action</th>
+    </tr>
+
+    {% for i in incomes %}
+    <tr>
+        <td>{{ i.income }}</td>
+        <td>{{ i.income_type }}</td>
+        <td>{{ i.income_month }}</td>
+        <td>{{ i.description }}</td>
+        <td>{{ i.user }}</td>
+        <td><a href="{% url 'income:editincome' i.id %}">Edit</a></td>
+        <td><a href="{% url 'income:deleteincome' i.id %}">Delete</a></td>
+    </tr>
+    {% endfor %}
+</table>
+
+</div>
+{% endblock %}
